@@ -1,6 +1,6 @@
 ---
 title: "test"
-date: 2026-11-28
+date: 2026-11-27
 tags: ["胶片", "街拍", "FORMAPAN 200","黑白"]
 author: "郎中"
 cover:
@@ -11,5 +11,11 @@ cover:
 
 这里是关于这卷胶片的文字记录。
 
-![18份麦当劳薯条](/film/2.jpg)
-![晕](/film/3.jpg)
+<figure>
+  < img src="/film/2.jpg" alt="薯条1">
+  <figcaption>18份麦当劳薯条</figcaption>
+</figure>
+<figure>
+  < img src="/film/3.jpg" alt="薯条2">
+  <figcaption>晕</figcaption>
+</figure>
