@@ -21,6 +21,8 @@ params:
     hiddenInList: false
     hiddenInSingle: false
     linkFullImages: false
+  assets:
+    favicon: "/favicon.ico"
   
   # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
