@@ -6,11 +6,16 @@ author: "郎中"
 cover:
     image: "/film/1.jpg" # 这里填你的封面图相对路径
     alt: "城市街角"
-    caption: "Shot on FomaPan 200"
+    caption: "*Shot on FomaPan 200*"
 ---
 
-这只是测试。麦当劳薯条为什么好吃，是因为它由土豆制成。土豆很好吃，就像薯条一样好吃，所以土豆做成的薯条也好吃！
+这只是测试。、、
 
-{{< figure src="/film/2.jpg" caption="18份麦当劳薯条" >}}
-
-{{< figure src="/film/3.jpg" caption="晕了" >}}
+![test](/film/2.jpg)
+<div style="text-align: center; font-style: italic; color: gray; font-size: 0.9em; margin-top: 8px;">
+    备注1
+</div>
+![薯条](/film/3.jpg)
+<div style="text-align: center; font-style: italic; color: gray; font-size: 0.9em; margin-top: 8px;">
+    备注2
+</div>
