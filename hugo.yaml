@@ -1,0 +1,52 @@
+baseURL: "https://devixy.github.io/"
+title: "rain1ce"
+theme: "PaperMod"
+languageCode: "zh-cn"
+defaultContentLanguage: "zh"
+
+# 开启搜索和归档功能
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  env: production
+  description: "rain1ce"
+  author: "郎中"
+  
+  # 首页模式：用 Profile 模式（适合个人作品集展示）
+  profileMode:
+    enabled: true
+    title: "rain1ce"
+    subtitle: "不定时发送胶片集和杂谈"
+    imageUrl: "/images/avatar.jpg" # 你需要准备一张头像照片放到指定位置
+    imageWidth: 150
+    imageHeight: 150
+    buttons:
+      - name: 作品集
+        url: "/archives"
+      - name: 关于
+        url: "/about"
+
+  # 社交图标
+  socialIcons:
+    - name: github
+      url: "https://github.com/devixy"
+
+# 顶部导航菜单
+menu:
+  main:
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 10
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 20
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 30
