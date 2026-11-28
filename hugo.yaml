@@ -3,6 +3,7 @@ title: "rain1ce"
 theme: "PaperMod"
 languageCode: "zh-cn"
 defaultContentLanguage: "zh"
+timeZone: "Asia/Shanghai"
 
 # 开启搜索和归档功能
 outputs:

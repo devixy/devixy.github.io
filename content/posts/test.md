@@ -11,11 +11,7 @@ cover:
 
 这里是关于这卷胶片的文字记录。
 
-<figure>
-  < img src="/film/2.jpg" alt="薯条1">
-  <figcaption>18份麦当劳薯条</figcaption>
-</figure>
-<figure>
-  < img src="/film/3.jpg" alt="薯条2">
-  <figcaption>晕</figcaption>
-</figure>
+![薯条1](/film/2.jpg)
+*18份麦当劳薯条*
+![薯条2](/film/3.jpg)
+*晕*
