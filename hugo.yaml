@@ -15,6 +15,9 @@ params:
   env: production
   description: "rain1ce"
   author: "郎中"
+  cover:
+   hiddenInList:false
+   hiddenInSingle:false
   
   # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
