@@ -11,6 +11,6 @@ cover:
 
 以下内容仅为测试。
 
-{{< figure src="/film/2.jpg" caption="备注1" >}}
+{{< figure src="/film/2.jpg" caption="*备注1*" >}}
 
-{{< figure src="/film/3.jpg" caption="备注2" >}}
+{{< figure src="/film/3.jpg" caption="*备注2*" >}}
