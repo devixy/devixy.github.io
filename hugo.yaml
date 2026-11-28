@@ -16,6 +16,7 @@ params:
   env: production
   description: "rain1ce"
   author: "郎中"
+  usePhotoSwipe: true
   cover:
     hidden: false
     hiddenInList: false
