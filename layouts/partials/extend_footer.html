@@ -41,8 +41,8 @@ document.addEventListener("DOMContentLoaded", function() {
             const y = e.clientY - rect.top - rect.height / 2;
             
             // 计算旋转角度（你可以调整除数来改变灵敏度，数字越小倾斜越夸张）
-            const rotateX = -(y / 10); 
-            const rotateY = (x / 10);
+            const rotateX = -(y / 27); 
+            const rotateY = (x / 27);
             
             // 应用 3D 旋转和微小的放大
             this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
