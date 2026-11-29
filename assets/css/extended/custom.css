@@ -1,34 +1,13 @@
 /* =========================================
-   1. 图片与图注居中（保留之前的排版）
+   2. 页面划页动画 (双向版)
    ========================================= */
-.post-content figure {
-    text-align: center !important;
-    margin: 2rem auto;
-}
 
-.post-content figure img {
-    margin: 0 auto;
-    display: block;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.post-content figcaption {
-    text-align: center !important;
-    font-style: italic;
-    color: #888; /* 灰色 */
-    font-size: 0.9em;
-    margin-top: 8px;
-}
-
-/* =========================================
-   2. 页面划页动画（新页面滑入，旧页面滑出）
-   ========================================= */
+/* 默认：进入新页面（从右侧滑入） */
 .main {
-    animation: slideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes slideIn {
+@keyframes slideInRight {
     0% {
         opacity: 0;
         transform: translateX(100px) scale(0.95);
@@ -39,6 +18,23 @@
     }
 }
 
+/* 后退时：返回旧页面（从左侧滑入） */
+body.is-going-back .main {
+    animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* 离场动画（点击链接离开当前页时） */
 body.is-leaving .main {
     animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -53,4 +49,3 @@ body.is-leaving .main {
         transform: scale(0.95) translateX(-50px);
     }
 }
-
