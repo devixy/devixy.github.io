@@ -1,33 +1,38 @@
-.post-content figure img {
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    margin: 2rem auto;
-}
-.post-content figure {
-    text-align: center !important;
-    margin: 2rem auto;
-}
-
-.post-content figcaption {
-    text-align: center !important;
-    font-style: italic;
-    color: #888; /* 灰色 */
-    font-size: 0.9em;
-    margin-top: 8px;
-}
-
-/* 让页面主体内容在加载时，从透明到不透明，并带一点点上浮效果 */
+/* =========================================
+   1. 新页面进场：从右侧滑入 + 放大 + 模糊消除
+   ========================================= */
 .main {
-    animation: pageFadeIn 0.5s ease-out forwards;
+    animation: slideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes pageFadeIn {
+@keyframes slideIn {
     0% {
         opacity: 0;
-        transform: translateY(10px); /* 初始位置稍微往下偏一点点 */
+        transform: translateX(40px) scale(0.98); /* 从右侧40px处滑入，并稍微缩小 */
+        filter: blur(2px); /* 初始带点模糊，高级感 */
     }
     100% {
         opacity: 1;
-        transform: translateY(0);    /* 最终回到正常位置 */
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   2. 旧页面离场：点击链接瞬间，缩小并淡出
+   ========================================= */
+/* 给 body 加一个类名，用来标记准备离场 */
+body.is-leaving .main {
+    animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.96) translateX(-20px); /* 向左微缩并淡出 */
     }
 }
