@@ -16,10 +16,18 @@
     margin-top: 8px;
 }
 
-.transition-fade {
-  transition: 0.4s;
-  opacity: 1;
+/* 让页面主体内容在加载时，从透明到不透明，并带一点点上浮效果 */
+.main {
+    animation: pageFadeIn 0.5s ease-out forwards;
 }
-html.is-animating .transition-fade {
-  opacity: 0;
+
+@keyframes pageFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px); /* 初始位置稍微往下偏一点点 */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);    /* 最终回到正常位置 */
+    }
 }
