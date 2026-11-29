@@ -27,3 +27,21 @@ body.is-leaving .main {
     0% { opacity: 1; transform: scale(1); }
     100% { opacity: 0; transform: scale(0.95) translateX(-50px); }
 }
+
+/* =========================================
+   图片鼠标悬停微动效（高级感呼吸感）
+   ========================================= */
+
+/* 针对文章正文里的所有图片 */
+.post-content img {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+    will-change: transform, box-shadow; /* 开启硬件加速，滑动更丝滑 */
+}
+
+/* 鼠标悬浮时的状态 */
+.post-content img:hover {
+    transform: scale(1.02); /* 微微放大 1.02 倍 */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* 增加一点悬浮的阴影 */
+    z-index: 10; /* 保证放大时盖住旁边的元素 */
+    position: relative;
+}
