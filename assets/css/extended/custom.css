@@ -21,11 +21,16 @@
     opacity: 0;
     transition: opacity 0.2s ease-out;
 }
-/* 页面淡入 */
-.htmx-settling main {
-    opacity: 0;
+/* 页面切换时，整个 body 稍微变透明 */
+body.htmx-swapping {
+    opacity: 0 !important;
+    transition: opacity 0.3s ease-out !important;
 }
-.htmx-settling main {
-    opacity: 1;
+
+/* 新页面加载后，淡入 */
+body.htmx-settling {
+    opacity: 0.8 !important;
+}
+body {
     transition: opacity 0.3s ease-in;
 }

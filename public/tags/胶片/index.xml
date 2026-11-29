@@ -6,16 +6,27 @@
     <description>Recent content in 胶片 on rain1ce</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/%E8%83%B6%E7%89%87/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>test</title>
       <link>http://localhost:1313/posts/test/</link>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0800</pubDate>
       <guid>http://localhost:1313/posts/test/</guid>
-      <description>&lt;p&gt;这里是关于这卷胶片的文字记录。&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&#34;18份麦当劳薯条&#34; loading=&#34;lazy&#34; src=&#34;http://localhost:1313/film/2.jpg&#34;&gt;
-&lt;img alt=&#34;晕&#34; loading=&#34;lazy&#34; src=&#34;http://localhost:1313/film/3.jpg&#34;&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;以下内容仅为测试。&lt;/p&gt;
+&lt;figure&gt;
+    &lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/film/2.jpg&#34;
+         alt=&#34;备注1&#34;/&gt; &lt;figcaption&gt;
+            &lt;p&gt;&lt;em&gt;备注1&lt;/em&gt;&lt;/p&gt;
+        &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;figure&gt;
+    &lt;img loading=&#34;lazy&#34; src=&#34;http://localhost:1313/film/3.jpg&#34;
+         alt=&#34;备注2&#34;/&gt; &lt;figcaption&gt;
+            &lt;p&gt;&lt;em&gt;备注2&lt;/em&gt;&lt;/p&gt;
+        &lt;/figcaption&gt;
+&lt;/figure&gt;</description>
     </item>
   </channel>
 </rss>
