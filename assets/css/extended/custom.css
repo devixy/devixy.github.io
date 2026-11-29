@@ -36,3 +36,41 @@ body.is-leaving .main {
         transform: scale(0.96) translateX(-20px); /* 向左微缩并淡出 */
     }
 }
+
+/* =========================================
+   风格二：文字+下划线极简返回按钮
+   ========================================= */
+#back-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: transparent;
+    color: var(--secondary); /* 主题自带的次要文字颜色（灰色） */
+    border: none;
+    border-bottom: 1px solid var(--secondary); /* 细下划线 */
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: 2px; /* 字间距拉开，增加文艺感 */
+    cursor: pointer;
+    z-index: 999;
+    padding: 4px 2px;
+    transition: all 0.3s ease;
+    opacity: 0.6; /* 默认半透明，不抢照片风头 */
+}
+
+/* 鼠标悬停时的反馈 */
+#back-btn:hover {
+    opacity: 1;
+    color: var(--primary); /* 变成主色调（黑或白） */
+    border-bottom-color: var(--primary); /* 下划线变亮 */
+    transform: translateX(-5px); /* 鼠标放上去，向左微微移动，暗示“后退” */
+}
+
+/* 手机端适配，避免挡住文字 */
+@media (max-width: 768px) {
+    #back-btn {
+        bottom: 20px;
+        right: 20px;
+        font-size: 13px;
+    }
+}

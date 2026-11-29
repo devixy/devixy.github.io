@@ -1,0 +1,21 @@
+{{ if eq .Kind "page" }}
+<!-- 风格二：文艺文字返回按钮 -->
+<button id="back-btn" title="返回上一页">← 返回</button>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var backBtn = document.getElementById("back-btn");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        // 1. 触发离场动画
+        document.body.classList.add("is-leaving"); 
+        
+        // 2. 等待 200 毫秒（等动画播一半），然后执行返回
+        setTimeout(function () {
+          history.back();
+        }, 200);
+      });
+    }
+  });
+</script>
+{{ end }}
