@@ -62,3 +62,23 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 </script>
+
+<!-- 引入 Medium Zoom 的配套动画 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/medium-zoom@1/dist/medium-zoom.css">
+<script src="/medium-zoom.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 选中文章正文里的所有图片（兼容 figure 里的 img）
+    const images = document.querySelectorAll('.post-content img');
+    
+    images.forEach(img => {
+      mediumZoom(img, {
+        margin: 24,
+        background: 'rgba(0, 0, 0, 0.95)', // 极深的黑色背景
+        scrollOffset: 40,
+        // 动画配置：延迟和时长
+        // 关键点：medium-zoom 默认就是从一个原图的位置，平滑过渡到全屏
+      });
+    });
+  });
+</script>

@@ -45,3 +45,14 @@ body.is-leaving .main {
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
     cursor: crosshair; /* 十字光标更有摄影感，你也可以改成 pointer */
 }
+
+/* 调整背景渐变的速度 */
+.medium-zoom-overlay {
+    transition: opacity 0.3s ease-in-out !important; /* 背景 0.3 秒渐变 */
+}
+
+/* 调整图片放大的速度 */
+.medium-zoom-image--opened {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important; 
+    /* 贝塞尔曲线让它有弹射感，0.3 秒放大 */
+}
