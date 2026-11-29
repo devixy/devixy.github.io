@@ -10,7 +10,7 @@
 <meta name="description" content="archives">
 <meta name="author" content="郎中">
 <link rel="canonical" href="http://localhost:1313/archives/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.9631f4aab1aa8aa400a292da23ca8a75bc89a19ac1266eae6eb178c2562a6ef9.css" integrity="sha256-ljH0qrGqiqQAopLaI8qKdbyJoZrBJm6ubrF4wlYqbvk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.fc00d38c67ea867759518165e3fb7be30b086d309292840d03c14a7b67eff773.css" integrity="sha256-/ADTjGfqhndZUYFl4/t74wsIbTCSkoQNA8FKe2fv93M=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -124,7 +124,7 @@
 }
 </script>
 </head>
-<body class="list" id="top">
+<body class="list" id="top" hx-boost="true">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
@@ -171,7 +171,7 @@
         </ul>
     </nav>
 </header>
-<main class="main">
+<main class="main" id="main-content" hx-target="#main-content" hx-swap="outerHTML swap:0.3s settle:0.5s"></main>
 
 <header class="page-header">
   <h1>

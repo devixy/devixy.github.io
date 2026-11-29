@@ -1,0 +1,16 @@
+# Hugo 生成的最终网页文件夹（绝对不能推送到 GitHub）
+public/
+
+# Hugo 自动生成的资源缓存文件夹
+resources/
+
+# Hugo 运行时的锁文件
+.hugo_build.lock
+
+# 操作系统生成的文件（Mac 和 Windows）
+.DS_Store
+Thumbs.db
+
+# 编辑器配置文件
+.vscode/
+.idea/
