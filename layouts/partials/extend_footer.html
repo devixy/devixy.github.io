@@ -25,3 +25,40 @@
     });
   });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 找到文章内所有的图片
+    const tiltImages = document.querySelectorAll('.post-content img');
+
+    tiltImages.forEach(img => {
+        // 鼠标移动时触发
+        img.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            
+            // 计算鼠标相对于图片中心的坐标
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            // 计算旋转角度（你可以调整除数来改变灵敏度，数字越小倾斜越夸张）
+            const rotateX = -(y / 10); 
+            const rotateY = (x / 10);
+            
+            // 应用 3D 旋转和微小的放大
+            this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        });
+
+        // 鼠标离开时，恢复原位
+        img.addEventListener('mouseleave', function() {
+            this.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            // 离开时恢复较慢的过渡，看起来更自然
+            this.style.transition = `transform 0.5s ease, box-shadow 0.4s ease`; 
+        });
+
+        // 鼠标进入时，加快响应速度
+        img.addEventListener('mouseenter', function() {
+            this.style.transition = `transform 0.1s ease-out, box-shadow 0.4s ease`;
+        });
+    });
+});
+</script>
