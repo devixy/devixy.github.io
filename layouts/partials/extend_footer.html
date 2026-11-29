@@ -19,3 +19,25 @@
   });
 </script>
 {{ end }}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var backBtn = document.getElementById("back-btn");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        document.body.classList.add("is-leaving");
+        setTimeout(function () {
+          history.back();
+        }, 200);
+      });
+    }
+
+    // 👇 关键：监听 pageshow，处理浏览器后退恢复的页面状态
+    window.addEventListener("pageshow", function (event) {
+      // 如果页面是从缓存恢复的（event.persisted 为 true），清掉离场动画类
+      if (event.persisted) {
+        document.body.classList.remove("is-leaving");
+      }
+    });
+  });
+</script>
