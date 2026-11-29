@@ -1,29 +1,25 @@
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. 如果是从“后退”回来的，触发左侧滑入动画
-    if (sessionStorage.getItem("isGoingBack") === "true") {
-      document.body.classList.add("is-going-back");
-      sessionStorage.removeItem("isGoingBack");
-    }
-
-    // 2. 监听浏览器的“后退”动作（包括手机右滑手势）
-    window.addEventListener("popstate", function () {
-      sessionStorage.setItem("isGoingBack", "true");
-      document.body.classList.add("is-leaving"); // 让当前页播放离场动画
-    });
-
-    // 3. 监听键盘退格键 (Backspace)
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Backspace" && !e.target.matches("input, textarea")) {
-        sessionStorage.setItem("isGoingBack", "true");
-        document.body.classList.add("is-leaving");
+    // 1. 如果是后退回来的，清除离场状态（解决白屏），并加上左侧滑入标记
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted || sessionStorage.getItem("isGoingBack") === "true") {
+        document.body.classList.remove("is-leaving");
+        document.body.classList.add("is-going-back");
+        sessionStorage.removeItem("isGoingBack");
       }
     });
-    
-    // 4. 确保点击链接去新页面时，正常触发离场动画
+
+    // 2. 监听后退
+    window.addEventListener("popstate", function () {
+      sessionStorage.setItem("isGoingBack", "true");
+    });
+
+    // 3. 监听页面上的链接点击（只加动画，不用 JS 控制跳转，让浏览器原生跳转）
     document.querySelectorAll('a').forEach(function(link) {
       link.addEventListener('click', function (e) {
-        if (this.target === "_blank" || this.href.includes("#") || this.hostname !== window.location.hostname || e.ctrlKey || e.metaKey) return;
+        // 排除外部链接和新窗口
+        if (this.target === "_blank" || this.hostname !== window.location.hostname || e.ctrlKey || e.metaKey) return;
+        // 加上离场动画，浏览器会自然接管跳转
         document.body.classList.add("is-leaving");
       });
     });

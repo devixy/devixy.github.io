@@ -1,51 +1,29 @@
-/* =========================================
-   2. 页面划页动画 (双向版)
-   ========================================= */
-
-/* 默认：进入新页面（从右侧滑入） */
+/* 页面进场：默认从右侧滑入 */
 .main {
     animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes slideInRight {
-    0% {
-        opacity: 0;
-        transform: translateX(100px) scale(0.95);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateX(100px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
-/* 后退时：返回旧页面（从左侧滑入） */
+/* 后退进场：从左侧滑入（!important 防冲突） */
 body.is-going-back .main {
     animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
 @keyframes slideInLeft {
-    0% {
-        opacity: 0;
-        transform: translateX(-100px) scale(0.95);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateX(-100px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
-/* 离场动画（点击链接离开当前页时） */
+/* 离场：点击链接瞬间，缩小并淡出 */
 body.is-leaving .main {
-    animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
 @keyframes slideOut {
-    0% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.95) translateX(-50px);
-    }
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.95) translateX(-50px); }
 }
