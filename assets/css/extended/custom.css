@@ -59,8 +59,8 @@ body.is-leaving .main {
    ========================================= */
 #back-btn {
     position: fixed;
-    bottom: 40px;
-    right: 40px;
+    top: 40px;
+    left: 40px;
     background: transparent;
     color: var(--secondary); 
     border: none;
