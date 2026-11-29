@@ -18,9 +18,9 @@
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top" hx-boost="true">
+<body class="list" id="top" >
 {{- else }}
-<body id="top" hx-boost="true">
+<body id="top" >
 {{- end }}
     {{ partialCached "header.html" . .Page -}}
     <main class="main" >

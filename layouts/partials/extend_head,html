@@ -1,3 +1,15 @@
-{{ with resources.Get "vendor/htmx.min.js" }}
-<script src="{{ .RelPermalink }}"></script>
+{{ $swup := resources.Get "vendor/swup.js" }}
+{{ $swupCSS := resources.Get "vendor/swup.css" }}
+{{ if $swup }}
+  <link rel="stylesheet" href="{{ $swupCSS.RelPermalink }}">
+  <script src="{{ $swup.RelPermalink }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 初始化 Swup，目标容器是 main，并加上淡入淡出类名
+      const swup = new Swup({
+        containers: [".main"],
+        animationSelector: ".transition-fade"
+      });
+    });
+  </script>
 {{ end }}

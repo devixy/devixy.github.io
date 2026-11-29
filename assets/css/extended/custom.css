@@ -16,12 +16,10 @@
     margin-top: 8px;
 }
 
-.htmx-swapping {
-    opacity: 0 !important;
-    transition: opacity 0.2s ease-out !important;
+.transition-fade {
+  transition: 0.4s;
+  opacity: 1;
 }
-
-.htmx-settling {
-    opacity: 1 !important;
-    transition: opacity 0.4s ease-in !important;
+html.is-animating .transition-fade {
+  opacity: 0;
 }
