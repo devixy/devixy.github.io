@@ -3,10 +3,29 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     margin: 2rem auto;
 }
-figcaption {
-    text-align: center;
+.post-content figure {
+    text-align: center !important;
+    margin: 2rem auto;
+}
+
+.post-content figcaption {
+    text-align: center !important;
     font-style: italic;
     color: #888; /* 灰色 */
     font-size: 0.9em;
     margin-top: 8px;
+}
+
+/* 页面淡出 */
+.htmx-swapping main {
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+/* 页面淡入 */
+.htmx-settling main {
+    opacity: 0;
+}
+.htmx-settling main {
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
 }
