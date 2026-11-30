@@ -21,7 +21,7 @@
 ">
 <meta name="author" content="郎中">
 <link rel="canonical" href="http://localhost:1313/posts/test/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.10418e2f4175d1d7e10d9c208c0ce844e9d962201678b2bd4f9618502a742c73.css" integrity="sha256-EEGOL0F10dfhDZwgjAzoROnZYiAWeLK9T5YYUCp0LHM=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.174344aa3dc4fa6d46f43f545c1d9cd61c7d416197c6f6055262da369908ba02.css" integrity="sha256-F0NEqj3E&#43;m1G9D9UXB2c1hx9QWGXxvYFUmLaNpkIugI=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -286,7 +286,118 @@
     </ul>
   </footer>
 </article>
-    </main>
+    </main><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted || sessionStorage.getItem("isGoingBack") === "true") {
+        document.body.classList.remove("is-leaving");
+        document.body.classList.add("is-going-back");
+        sessionStorage.removeItem("isGoingBack");
+      }
+    });
+
+    
+    window.addEventListener("popstate", function () {
+      sessionStorage.setItem("isGoingBack", "true");
+    });
+
+    
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function (e) {
+        
+        if (this.target === "_blank" || this.hostname !== window.location.hostname || e.ctrlKey || e.metaKey) return;
+        
+        document.body.classList.add("is-leaving");
+      });
+    });
+  });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const images = document.querySelectorAll('.post-content img');
+
+    images.forEach(img => {
+        let rafId = null;
+
+        img.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+            const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+            const maxRotate = 9;
+            const rotateX = -y * maxRotate; 
+            const rotateY = x * maxRotate;
+
+            
+            if (rafId) cancelAnimationFrame(rafId);
+            
+            rafId = requestAnimationFrame(() => {
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+        });
+
+        img.addEventListener('mouseleave', function() {
+            if (rafId) cancelAnimationFrame(rafId);
+            
+            
+            this.style.transition = 'transform 0.5s ease, box-shadow 0.4s ease';
+            this.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            
+            setTimeout(() => {
+                this.style.transition = 'transform 0s, box-shadow 0.4s ease';
+            }, 500);
+        });
+        
+        
+        img.addEventListener('mouseenter', function() {
+            this.style.transition = 'transform 0s, box-shadow 0.4s ease';
+        });
+    });
+});
+</script>
+
+<script src="/medium-zoom.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const images = document.querySelectorAll('.post-content img');
+    
+    if (images.length > 0 && typeof mediumZoom !== 'undefined') {
+      
+      const zoom = mediumZoom(images, {
+        margin: 24,
+        background: 'rgba(0, 0, 0, 0.95)',
+        scrollOffset: 40,
+      });
+
+      
+      document.addEventListener('click', function (e) {
+        
+        if (
+          e.target.classList.contains('medium-zoom-overlay') || 
+          e.target.classList.contains('medium-zoom-image--opened')
+        ) {
+          zoom.close(); 
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+   
+  .medium-zoom-overlay {
+    z-index: 99999 !important; 
+    transition: opacity 0.3s ease-in-out !important;
+  }
+  .medium-zoom-image--opened {
+    z-index: 100000 !important; 
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    cursor: zoom-out;
+    max-width: none !important; 
+  }
+</style>
     
     
 <footer class="footer">
@@ -306,7 +417,118 @@
         <polyline points="17 11 12 6 7 11"></polyline>
         <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
-</a>
+</a><script>
+  document.addEventListener("DOMContentLoaded", function () {
+    
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted || sessionStorage.getItem("isGoingBack") === "true") {
+        document.body.classList.remove("is-leaving");
+        document.body.classList.add("is-going-back");
+        sessionStorage.removeItem("isGoingBack");
+      }
+    });
+
+    
+    window.addEventListener("popstate", function () {
+      sessionStorage.setItem("isGoingBack", "true");
+    });
+
+    
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function (e) {
+        
+        if (this.target === "_blank" || this.hostname !== window.location.hostname || e.ctrlKey || e.metaKey) return;
+        
+        document.body.classList.add("is-leaving");
+      });
+    });
+  });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const images = document.querySelectorAll('.post-content img');
+
+    images.forEach(img => {
+        let rafId = null;
+
+        img.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+            const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+
+            const maxRotate = 9;
+            const rotateX = -y * maxRotate; 
+            const rotateY = x * maxRotate;
+
+            
+            if (rafId) cancelAnimationFrame(rafId);
+            
+            rafId = requestAnimationFrame(() => {
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+        });
+
+        img.addEventListener('mouseleave', function() {
+            if (rafId) cancelAnimationFrame(rafId);
+            
+            
+            this.style.transition = 'transform 0.5s ease, box-shadow 0.4s ease';
+            this.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            
+            setTimeout(() => {
+                this.style.transition = 'transform 0s, box-shadow 0.4s ease';
+            }, 500);
+        });
+        
+        
+        img.addEventListener('mouseenter', function() {
+            this.style.transition = 'transform 0s, box-shadow 0.4s ease';
+        });
+    });
+});
+</script>
+
+<script src="/medium-zoom.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const images = document.querySelectorAll('.post-content img');
+    
+    if (images.length > 0 && typeof mediumZoom !== 'undefined') {
+      
+      const zoom = mediumZoom(images, {
+        margin: 24,
+        background: 'rgba(0, 0, 0, 0.95)',
+        scrollOffset: 40,
+      });
+
+      
+      document.addEventListener('click', function (e) {
+        
+        if (
+          e.target.classList.contains('medium-zoom-overlay') || 
+          e.target.classList.contains('medium-zoom-image--opened')
+        ) {
+          zoom.close(); 
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+   
+  .medium-zoom-overlay {
+    z-index: 99999 !important; 
+    transition: opacity 0.3s ease-in-out !important;
+  }
+  .medium-zoom-image--opened {
+    z-index: 100000 !important; 
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    cursor: zoom-out;
+    max-width: none !important; 
+  }
+</style>
 
 <script>
     let menu = document.getElementById('menu');

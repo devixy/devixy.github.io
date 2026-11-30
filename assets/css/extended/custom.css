@@ -28,31 +28,21 @@ body.is-leaving .main {
     100% { opacity: 0; transform: scale(0.95) translateX(-50px); }
 }
 
-/* =========================================
-   3D 倾斜悬停效果
-   ========================================= */
-
 .post-content img {
-    /* 让过渡更平滑，包含 transform 和 shadow */
-    transition: transform 0.03s ease-out, box-shadow 0.4s ease; 
-    will-change: transform;
+    /* 移动时设为 0s 绝对不延迟，只留离开回弹时的 0.5s */
+    transition: transform 0s, box-shadow 0.4s ease !important; 
+    
+    /* 🚨 强制开启硬件加速，让显卡接管动画，绝对丝滑 */
+    will-change: transform; 
+    transform: translateZ(0); 
+    backface-visibility: hidden;
+    
     transform-style: preserve-3d;
-    border-radius: 6px; /* 保留你的圆角 */
+    border-radius: 6px; 
+    position: relative;
 }
 
-/* 鼠标移入时，加一点阴影，并让鼠标变成小手 */
 .post-content img:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
-    cursor: crosshair; /* 十字光标更有摄影感，你也可以改成 pointer */
-}
-
-/* 调整背景渐变的速度 */
-.medium-zoom-overlay {
-    transition: opacity 0.3s ease-in-out !important; /* 背景 0.3 秒渐变 */
-}
-
-/* 调整图片放大的速度 */
-.medium-zoom-image--opened {
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important; 
-    /* 贝塞尔曲线让它有弹射感，0.3 秒放大 */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important; 
+    cursor: crosshair !important; 
 }
