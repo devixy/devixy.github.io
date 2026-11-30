@@ -34,7 +34,7 @@ body.is-leaving .main {
 
 .post-content img {
     /* 让过渡更平滑，包含 transform 和 shadow */
-    transition: transform 0.1s ease-out, box-shadow 0.4s ease; 
+    transition: transform 0.03s ease-out, box-shadow 0.4s ease; 
     will-change: transform;
     transform-style: preserve-3d;
     border-radius: 6px; /* 保留你的圆角 */
