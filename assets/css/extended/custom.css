@@ -28,17 +28,19 @@ body.is-leaving .main {
     100% { opacity: 0; transform: scale(0.95) translateX(-50px); }
 }
 
+/* =========================================
+   3D 倾斜悬停效果（带十字光标）
+   ========================================= */
 .post-content img {
-    will-change: transform; 
-    transform: translateZ(0); /* 开启显卡硬件加速 */
-    backface-visibility: hidden;
+    transition: transform 0.1s ease-out, box-shadow 0.4s ease !important; 
+    will-change: transform;
     transform-style: preserve-3d;
     border-radius: 6px; 
     position: relative;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10; 
 }
 
 .post-content img:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
-    cursor: crosshair;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important; 
+    cursor: crosshair !important; /* 保留你喜欢的十字光标 */
 }
