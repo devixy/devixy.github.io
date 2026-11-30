@@ -29,20 +29,16 @@ body.is-leaving .main {
 }
 
 .post-content img {
-    /* 移动时设为 0s 绝对不延迟，只留离开回弹时的 0.5s */
-    transition: transform 0s, box-shadow 0.4s ease !important; 
-    
-    /* 🚨 强制开启硬件加速，让显卡接管动画，绝对丝滑 */
     will-change: transform; 
-    transform: translateZ(0); 
+    transform: translateZ(0); /* 开启显卡硬件加速 */
     backface-visibility: hidden;
-    
     transform-style: preserve-3d;
     border-radius: 6px; 
     position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .post-content img:hover {
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important; 
-    cursor: crosshair !important; 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
+    cursor: crosshair;
 }
