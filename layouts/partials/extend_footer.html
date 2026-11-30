@@ -63,22 +63,34 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<!-- 引入 Medium Zoom 的配套动画 CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/medium-zoom@1/dist/medium-zoom.css">
 <script src="/medium-zoom.min.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    // 选中文章正文里的所有图片（兼容 figure 里的 img）
+    // 选中文章里的所有图片
     const images = document.querySelectorAll('.post-content img');
     
-    images.forEach(img => {
-      mediumZoom(img, {
+    if (images.length > 0 && typeof mediumZoom !== 'undefined') {
+      mediumZoom(images, {
         margin: 24,
-        background: 'rgba(0, 0, 0, 0.95)', // 极深的黑色背景
+        background: 'rgba(0, 0, 0, 0.95)',
         scrollOffset: 40,
-        // 动画配置：延迟和时长
-        // 关键点：medium-zoom 默认就是从一个原图的位置，平滑过渡到全屏
       });
-    });
+    }
   });
 </script>
+
+<style>
+  /* 修复放大后图片不显示或层级错误的问题 */
+  .medium-zoom-overlay {
+    z-index: 99999 !important; /* 保证黑底在最上层 */
+    background: rgba(0, 0, 0, 0.95) !important;
+    transition: opacity 0.3s ease-in-out !important;
+  }
+  .medium-zoom-image--opened {
+    z-index: 100000 !important; /* 保证图片在黑底之上 */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    cursor: zoom-out;
+    margin: 0 !important; 
+    max-width: none !important; /* 解除原图宽度限制 */
+  }
+</style>
