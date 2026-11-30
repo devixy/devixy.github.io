@@ -33,16 +33,21 @@ document.addEventListener("DOMContentLoaded", function() {
     images.forEach(img => {
         let rafId = null;
 
+        // 1. 鼠标进入：瞬间切断所有过渡，跟手速度拉满
+        img.addEventListener('mouseenter', function() {
+            this.style.transition = 'none'; 
+        });
+
+        // 2. 鼠标移动：用 requestAnimationFrame 极高帧率计算
         img.addEventListener('mousemove', function(e) {
             const rect = this.getBoundingClientRect();
             const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
             const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
 
-            const maxRotate = 9;
+            const maxRotate = 10; // 保持你喜欢的 10 度
             const rotateX = -y * maxRotate; 
             const rotateY = x * maxRotate;
 
-            // 取消上一次的渲染，只执行最新的一帧
             if (rafId) cancelAnimationFrame(rafId);
             
             rafId = requestAnimationFrame(() => {
@@ -50,21 +55,13 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         });
 
+        // 3. 鼠标离开：缓慢回弹
         img.addEventListener('mouseleave', function() {
             if (rafId) cancelAnimationFrame(rafId);
             
-            // 离开时加上平滑过渡
+            // 离开时，只给 transform 加 0.5s 的缓慢动画
             this.style.transition = 'transform 0.5s ease, box-shadow 0.4s ease';
             this.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-            
-            setTimeout(() => {
-                this.style.transition = 'transform 0s, box-shadow 0.4s ease';
-            }, 500);
-        });
-        
-        // 鼠标重新进入时，清除过渡时间，瞬间跟手
-        img.addEventListener('mouseenter', function() {
-            this.style.transition = 'transform 0s, box-shadow 0.4s ease';
         });
     });
 });
