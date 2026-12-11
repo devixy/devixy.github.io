@@ -13,4 +13,3 @@ cover:
 
 {{< figure src="/film/2.jpg" caption="*备注1*" >}}
 
-{{< figure src="/film/3.jpg" caption="*备注2*" >}}
