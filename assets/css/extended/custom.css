@@ -28,9 +28,6 @@ body.is-leaving .main {
     100% { opacity: 0; transform: scale(0.95) translateX(-50px); }
 }
 
-/* =========================================
-   3D 倾斜悬停效果（带十字光标）
-   ========================================= */
 .post-content img {
     transition: transform 0.1s ease-out, box-shadow 0.4s ease !important; 
     will-change: transform;
