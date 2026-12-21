@@ -17,8 +17,6 @@ cover:
 
 悲欢离合岂独我？应当与君共勉。
 
-{{< figure src="/film/3.jpg" caption="**" >}}
-
 *丙午年 冬月十四       作*
 
 
