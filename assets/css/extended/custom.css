@@ -45,23 +45,3 @@ body.is-leaving .main {
     cursor: crosshair !important; /* 保留你喜欢的十字光标 */
 }
 
-@media (max-width: 768px) {
-    /* 让头部容器不撑爆屏幕，但不禁用 overflow */
-    .header {
-        max-width: 100vw;
-        overflow: hidden;
-    }
-
-    /* 让菜单在手机端允许缩小字号，避免左右两排挤在一起 */
-    #menu a {
-        font-size: 13px !important;
-        padding: 4px 6px !important;
-        margin-left: 6px !important;
-    }
-
-    /* 搜索框自适应手机宽度，不超出屏幕 */
-    .search input {
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
-}
