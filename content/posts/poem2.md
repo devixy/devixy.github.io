@@ -21,6 +21,6 @@ cover:
 
 穷尽气力上山头，行梦云间世安在。
 
-{{< figure src="/film/4.jpg" caption="**" >}}
+{{< figure src="/film/4.jpg" caption="" >}}
 
 *丙午年冬月十八   随友登九峰而作*
