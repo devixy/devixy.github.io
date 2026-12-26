@@ -56,7 +56,4 @@ menu:
       url: /search/
       weight: 30
 
-    - identifier: about
-      name: 关于
-      url: /about/
-      weight: 40
+    
