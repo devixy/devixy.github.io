@@ -27,7 +27,7 @@ params:
   
   # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
-    enabled: false
+    enabled: true
     title: "rain1ce"
     subtitle: "不定时发送胶片集和杂谈"
     imageUrl: "/images/avatar.jpg" # 你需要准备一张头像照片放到指定位置
