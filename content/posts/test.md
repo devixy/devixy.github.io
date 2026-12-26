@@ -1,7 +1,7 @@
 ---
 title: "test"
 date: 2026-11-27
-tags: ["胶片", "街拍", "FORMAPAN 200","黑白"]
+tags: ["胶片", "街拍","黑白"]
 author: "郎中"
 cover:
     image: "/film/1.jpg" # 这里填你的封面图相对路径
