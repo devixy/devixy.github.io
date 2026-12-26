@@ -14,7 +14,7 @@ outputs:
 
 params:
   env: production
-  description: "rain1ce"
+  description: "Rain1ce"
   author: "Kiyoaki"
   usePhotoSwipe: true
   cover:
@@ -28,8 +28,8 @@ params:
   # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
     enabled: true
-    title: "Kiyoaki"
-    subtitle: ""
+    title: "Rain1ce"
+    subtitle: "Another home to rest my complex corazón."
     imageUrl: 
     imageWidth: 150
     imageHeight: 150
