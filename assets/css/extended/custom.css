@@ -45,3 +45,7 @@ body.is-leaving .main {
     cursor: crosshair !important; /* 保留你喜欢的十字光标 */
 }
 
+/* 隐藏主题自带的那个重复“关于”链接 */
+footer a[href="/about/"] {
+    display: none !important;
+}
