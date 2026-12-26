@@ -34,9 +34,9 @@ params:
    
 
   # 社交图标
-  socialIcons:
-    - name: github
-      url: "https://github.com/devixy"
+  #socialIcons:
+   # - name: github
+    #  url: "https://github.com/devixy"
 
 # 顶部导航菜单
 menu:
