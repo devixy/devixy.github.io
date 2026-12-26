@@ -15,7 +15,7 @@ outputs:
 params:
   env: production
   description: "rain1ce"
-  author: "郎中"
+  author: "Kiyoaki"
   usePhotoSwipe: true
   cover:
     hidden: false
@@ -28,9 +28,9 @@ params:
   # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
     enabled: true
-    title: "rain1ce"
-    subtitle: "不定时发送胶片集和杂谈"
-    imageUrl: "/images/avatar.jpg" # 你需要准备一张头像照片放到指定位置
+    title: "Kiyoaki"
+    subtitle: ""
+    imageUrl: 
     imageWidth: 150
     imageHeight: 150
     buttons:
