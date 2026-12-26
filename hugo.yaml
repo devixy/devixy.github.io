@@ -1,11 +1,10 @@
 baseURL: "https://devixy.github.io/"
-title: "rain1ce"
+title: "Rain1ce"
 theme: "PaperMod"
 languageCode: "zh-cn"
 defaultContentLanguage: "zh"
 timeZone: "Asia/Shanghai"
 
-# 开启搜索和归档功能
 outputs:
   home:
     - HTML
@@ -25,19 +24,14 @@ params:
   assets:
     favicon: "/favicon.ico"
   
-  # 首页模式：用 Profile 模式（适合个人作品集展示）
   profileMode:
     enabled: true
     title: "Rain1ce"
-    subtitle: "Another home to rest my complex corazón."
+    subtitle: "Another home to rest my complex corazón"
     imageUrl: 
     imageWidth: 150
     imageHeight: 150
-    buttons:
-      - name: 作品集
-        url: "/archives"
-      - name: 关于
-        url: "/about"
+   
 
   # 社交图标
   socialIcons:
@@ -59,3 +53,7 @@ menu:
       name: 搜索
       url: /search/
       weight: 30
+      identifier: abouot
+      name: 关于
+      url: /about/
+      weight: 40
