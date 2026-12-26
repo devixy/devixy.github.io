@@ -46,24 +46,11 @@ body.is-leaving .main {
 }
 
 @media (max-width: 768px) {
-    /* 防止键盘弹出时页面横向偏移 */
+    #menu a {
+        font-size: 13px !important;
+        margin-left: 8px !important;
+    }
     body {
         overflow-x: hidden;
-    }
-    
-    /* 强制导航栏在手机端换行或紧凑排列，不超出屏幕 */
-    .header-nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 4px;
-        font-size: 14px; /* 稍微缩小菜单字号，给标题留空间 */
-    }
-    
-    /* 搜索页容器加一点内边距，防止贴边 */
-    .post-content, .search {
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-        box-sizing: border-box;
     }
 }
