@@ -45,3 +45,56 @@ body.is-leaving .main {
     cursor: crosshair !important; /* 保留你喜欢的十字光标 */
 }
 
+@media screen and (max-width: 768px) {
+    /* 解决手机端搜索页键盘弹出时左偏/错位 */
+    body {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: clip; /* 关键：用 clip 而不是 hidden，不会触发回弹 */
+    }
+
+    /* 强制内容区在屏幕内，并留出边距 */
+    .main {
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+    /* 让搜索输入框自己控制宽度，不要撑爆 */
+    input[type="search"],
+    .search-input {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* 防止顶部导航被搜索框带跑 */
+    .header-nav {
+        max-width: 100%;
+        overflow: hidden;
+    }
+}
+
+/* =========================================
+   手机端菜单只显示图标，隐藏文字
+   ========================================= */
+@media screen and (max-width: 768px) {
+    /* 隐藏菜单项里的文字节点，只保留 svg 图标 */
+    #menu li a {
+        font-size: 0 !important;
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 6px;
+    }
+
+    /* 恢复 svg 图标本身的大小 */
+    #menu li a svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 0 !important;
+        vertical-align: middle;
+    }
+}
