@@ -1,7 +1,7 @@
 baseURL: "https://devixy.github.io/"
 title: "Rain1ce"
 theme: "PaperMod"
-languageCode: "zh-cn"
+locale: "zh-cn"
 defaultContentLanguage: "zh"
 timeZone: "Asia/Shanghai"
 
