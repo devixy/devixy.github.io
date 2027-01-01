@@ -78,6 +78,20 @@ body.is-leaving .main {
     }
 }
 
+/* 尊重系统「减少动态效果」设置：关闭入场、离场与图片倾斜动画 */
+@media (prefers-reduced-motion: reduce) {
+    .main,
+    body.is-going-back .main,
+    body.is-leaving .main {
+        animation: none !important;
+    }
+
+    .post-content img {
+        transition: none !important;
+        will-change: auto;
+    }
+}
+
 /* =========================================
    手机端菜单只显示图标，隐藏文字
    ========================================= */
